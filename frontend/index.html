@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RescueRoute AI | City Control</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div>
+    <div class="eyebrow">STREAMING INTELLIGENCE · LIVE SIMULATION</div>
+    <h1>RescueRoute <span>AI</span></h1>
+    <p>Emergency corridor coordination for a changing city</p>
+  </div>
+  <div class="live"><i></i> LIVE CITY FEED</div>
+</header>
+<main>
+  <section class="metrics">
+    <article><small>ACTIVE ROADS</small><strong id="road-count">--</strong></article>
+    <article><small>LIVE EVENTS</small><strong id="event-count">0</strong></article>
+    <article><small>AMBULANCE</small><strong id="ambulance-status">STANDBY</strong></article>
+    <article><small>ROUTE STATUS</small><strong id="route-status">AWAITING</strong></article>
+  </section>
+  <section class="layout">
+    <div class="panel map-panel">
+      <div class="panel-heading"><div><small>CITY NETWORK</small><h2>Live traffic map</h2></div><span class="pill">SIMULATED CITY</span></div>
+      <svg id="city-map" viewBox="0 0 600 480" role="img" aria-label="Schematic city road network">
+        <g id="roads"></g><g id="nodes"></g>
+      </svg>
+      <div class="legend"><span><i class="green"></i> Clear</span><span><i class="amber"></i> Congested</span><span><i class="red"></i> Blocked</span><span>🚑 Ambulance</span><span>🏥 Hospital</span></div>
+    </div>
+    <aside class="panel controls">
+      <small>SCENARIO CONTROLS</small><h2>Change the city</h2>
+      <button class="primary" onclick="post('/api/ambulance/dispatch')">🚑 Dispatch ambulance</button>
+      <button class="danger" onclick="post('/api/incidents/accident')">🚨 Inject accident on R2</button>
+      <button onclick="post('/api/decisions/replan')">↻ Recalculate safest route</button>
+      <button class="subtle" onclick="post('/api/incidents/clear')">Clear incidents</button>
+      <div class="divider"></div>
+      <small>AI RESPONSE</small>
+      <div id="decision" class="decision empty">Waiting for an emergency dispatch…</div>
+      <div class="divider"></div>
+      <small>RECENT INCIDENTS</small>
+      <div id="incidents" class="incident-list">No incidents reported.</div>
+    </aside>
+  </section>
+  <section class="panel road-panel">
+    <div class="panel-heading"><div><small>STREAM PROCESSING OUTPUT</small><h2>Road conditions</h2></div><span class="muted">Refreshes automatically</span></div>
+    <div id="road-grid" class="road-grid"></div>
+  </section>
+  <footer>RescueRoute AI · Educational simulation only · Not connected to real emergency infrastructure</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
