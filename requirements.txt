@@ -4,3 +4,4 @@ confluent-kafka==2.8.2
 pydantic==2.10.6
 pytest==8.3.5
 httpx==0.28.1
+python-dotenv==1.0.1

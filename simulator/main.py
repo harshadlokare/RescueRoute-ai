@@ -4,20 +4,21 @@ import random
 import time
 from datetime import datetime, timezone
 from confluent_kafka import Producer, Consumer
-from backend.config import KAFKA_BOOTSTRAP_SERVERS, ROAD_TELEMETRY_TOPIC, TRAFFIC_ACTIONS_TOPIC
+from backend.config import ROAD_TELEMETRY_TOPIC, TRAFFIC_ACTIONS_TOPIC, kafka_client_config
 from backend.city import ROADS
 
 def now():
     return datetime.now(timezone.utc).isoformat()
 
 def main():
-    producer = Producer({"bootstrap.servers": KAFKA_BOOTSTRAP_SERVERS})
-    consumer = Consumer({
-        "bootstrap.servers": KAFKA_BOOTSTRAP_SERVERS,
+    producer = Producer(kafka_client_config())
+    consumer_config = kafka_client_config()
+    consumer_config.update({
         "group.id": "rescueroute-simulator",
         "auto.offset.reset": "latest",
         "enable.auto.commit": True,
     })
+    consumer = Consumer(consumer_config)
     consumer.subscribe([TRAFFIC_ACTIONS_TOPIC])
     print("RescueRoute city simulator running. Press Ctrl+C to stop.")
     try:

@@ -1,19 +1,20 @@
 # Architecture
 
-## Local proof of concept
+## Executable application path
 
-The simulator publishes raw road telemetry and incident/ambulance events to Kafka. The FastAPI backend consumes those events and maintains an in-memory current-state projection. When an ambulance dispatch event arrives, the local decision engine evaluates the road graph using the latest known road conditions and publishes a route decision plus a traffic action.
+The simulator publishes synthetic road telemetry to Kafka. The backend consumes road telemetry, incident and ambulance events into an in-memory state projection. On ambulance dispatch or an explicit replan request, a deterministic route engine evaluates the road graph, emits an explainable route decision and publishes a simulated traffic action. The simulator consumes that action.
 
-This local implementation is intentionally transparent and deterministic. It is the executable baseline used to validate the event flow and user experience.
+The Kafka connection is configurable: local Docker Kafka for an offline demo, or Confluent Cloud Kafka using SASL_SSL/PLAIN credentials from `.env`.
 
-## Confluent-native target
+## Confluent Cloud integration boundary
 
-For the hackathon deployment, the local projection/decision components are to be mapped to:
-1. Confluent Kafka topics for source and action events.
-2. Confluent Flink SQL for event-time processing, enrichment, congestion aggregation and current-state tables.
-3. Lightning Tables for serving current city/road state.
-4. RTCE/MCP for agent access to live state.
-5. Confluent Streaming Agents and `AI_RUN_AGENT` for event-driven reasoning.
-6. Decision/action topics consumed by the simulator or downstream action service.
+| Confluent capability | Status in this repository |
+|---|---|
+| Confluent Cloud Kafka | Supported by the Python client configuration; judge supplies cluster, topics and credentials |
+| Flink SQL | Documented evaluation path; SQL workspace/jobs are not provisioned by this code |
+| Schema Registry | Typed-schema migration is documented; current application publishes plain JSON bytes |
+| Lightning Tables | Optional cloud extension; not provisioned by this code |
+| RTCE/MCP | Proposed agent-context integration; not provisioned by this code |
+| Streaming Agents / `AI_RUN_AGENT` | Not implemented in this starter; see current Confluent Intelligence docs and the extension plan |
 
-Do not claim the local FastAPI projection is a Lightning Table or that the local deterministic planner is a Confluent Streaming Agent.
+Do not describe the local Python state projection as a Lightning Table or the deterministic route engine as a Confluent Streaming Agent. The Confluent Cloud Kafka integration is real; the other items are explicitly future/optional extensions.
