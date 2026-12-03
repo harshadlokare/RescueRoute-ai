@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RescueRoute AI
 
 **A real-time emergency corridor simulator powered by Kafka and an event-driven AI decision loop.**
@@ -135,3 +136,6 @@ docs/          Architecture and demo notes
 ## License
 
 MIT. See `LICENSE`.
+=======
+# RescueRoute-ai
+>>>>>>> 90bfb1f9f04642233d4047cbce29be7d0e56fc6c
